@@ -1,5 +1,5 @@
 ## Commands
-* grep
+### grep
   - -B, --before-context=NUM print NUM lines of leading context
     ```console
     root@host:~:> grep -B2 blocksize hdfs-site.xml
@@ -15,7 +15,7 @@
       <name>dfs.blocksize</name>
     ```
 
-* sed
+### sed
   - s(=substitution) : sed 's/regexp/replcement/flag'
     ``` console
     root@host:~:> echo '</value>' | sed `s/<\/value>/hello/`
