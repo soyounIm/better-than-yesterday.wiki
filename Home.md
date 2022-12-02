@@ -1,7 +1,7 @@
 Welcome to the **better-than-yesterday** wiki!!
 
 ## TIL(Today I Learned)
-* Linux
+* [[Linux|Linux]]
 * Hadoop
 * Pig
 
