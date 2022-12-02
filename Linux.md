@@ -26,5 +26,11 @@
     hello
     ```
 
+### awk
+  - print
+  - -F 
+
+### 
+
 
 ## Shell Script
