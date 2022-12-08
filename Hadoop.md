@@ -44,3 +44,8 @@ export PATH=$HADOOP_HOME/sbin:$PATH
 ```
 
 5. 
+
+
+
+### References
+- [sparkbyexamples.com](https://sparkbyexamples.com/hadoop/apache-hadoop-installation/)
