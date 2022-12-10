@@ -43,9 +43,41 @@ export PATH=$HADOOP_HOME/bin:$PATH
 export PATH=$HADOOP_HOME/sbin:$PATH
 ```
 
-5. 
+5. Configure Hadoop Cluster
+- etc/hadoop/hadoop-env.sh
+```sh
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+```
+- etc/hadoop/yarn-env.sh
+```sh
+JAVA_HEAP_MAX=Xmx1000m/
+```
+- core-site.xml 
+- hdfs-site.xml
+- mapred-site.xml
+- yarn-site.xml
 
+6. Create data directory
+```sh
+mkdir -p /usr/local/hadoop/hdfs/data
+```
 
+7. Create master and workers files
+```sh
+sudo vi etc/hadoop/masters
+namenode
+secondnm
+
+sudo vi etc/hadoop/workers
+datanode1
+datanode2
+datanode3
+```
+
+8. Format HDFS and start Hadoop Cluster
+```sh
+sudo $HADOOP_HOME/bin/hdfs namenode -format
+```
 
 ### References
 - [sparkbyexamples.com](https://sparkbyexamples.com/hadoop/apache-hadoop-installation/)
