@@ -40,3 +40,32 @@
   */
   STORE result INTO 'my-data/result';
   ```
+ * ORDER BY : sorts a relation based on one or more fields
+  ```pig
+  /*
+      alias = ORDER alias BY { * [ASC|DESC] | field_alias [ASC|DESC] [, field_alias [ASC|DESC] …] } [PARALLEL n];
+      - ASC : ascending order
+      - DESC : descending order
+      - PARALLEL n : the number of reduce tasks
+  */
+  ordered_list = ORDER my-data BY name;
+  ```
+## Built in Functions
+* COUNT : number of elements in a bag ([doc](https://pig.apache.org/docs/r0.16.0/func.html#count))
+  - COUNT requires a preceding GROUP ALL statement and GROUP BY statement
+  - COUNT function ignores nulls. If you want to include NULL values in the count computation, use [COUNT_STAR](https://pig.apache.org/docs/r0.16.0/func.html#count-star)
+  ```pig
+  list = LOAD 'my-data' USING PigStorage('\n') AS (name:chararray, age:int);
+  list_group = GROUP list ALL;
+  count = FOREACH list_group GENERATE COUNT(list);
+  ```
+* REPLACE : replaces existing characters in a string with new characters ([doc](https://pig.apache.org/docs/r0.16.0/func.html#replace))
+  ```pig
+  /* 
+    REPLACE(string, 'regExp', 'newChar');
+    - string : the string to be updated
+    - 'regExp' : regular expression or string that you want to replace
+    - 'newChar' : new characters replacing the existing characters
+  */
+  REPLACE('He324l34lo 324Wor3l0d', '[^a-zA-Z\s]+', ''); -- Hello World
+  ```
