@@ -43,12 +43,20 @@
  * ORDER BY : sorts a relation based on one or more fields
   ```pig
   /*
-      alias = ORDER alias BY { * [ASC|DESC] | field_alias [ASC|DESC] [, field_alias [ASC|DESC] …] } [PARALLEL n];
+      result = ORDER alias BY { * [ASC|DESC] | field_alias [ASC|DESC] [, field_alias [ASC|DESC] …] } [PARALLEL n];
       - ASC : ascending order
       - DESC : descending order
       - PARALLEL n : the number of reduce tasks
   */
   ordered_list = ORDER my-data BY name;
+  ```
+ * FILTER : select tuples from a relation base on some condition
+  ```pig
+  /*
+      result = FILTER relation  BY condition;
+      - condition : boolean condition
+  */
+  result = FILTER my-data BY name is null AND age > 20;
   ```
 ## Built in Functions
 * COUNT : number of elements in a bag ([doc](https://pig.apache.org/docs/r0.16.0/func.html#count))
