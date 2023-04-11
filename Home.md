@@ -4,6 +4,7 @@ Welcome to the **better-than-yesterday** wiki!!
 * [[Linux|Linux]]
 * [[Apache Hadoop|Apache Hadoop]]
 * [[Apache Pig|Apache Pig]]
+* [[GCP|GCP]]
 
 ## Links
 * [awesome-hadoop](https://github.com/youngwookim/awesome-hadoop)

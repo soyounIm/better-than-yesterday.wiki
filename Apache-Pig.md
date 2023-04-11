@@ -58,6 +58,16 @@
   */
   result = FILTER my-data BY name is null AND age > 20;
   ```
+
+ * GROUP/COGROUP : group the data in one or more relation ([doc](https://pig.apache.org/docs/latest/basic.html#group))
+  ```pig
+  /*
+      alias = GROUP alias { ALL|BY expression} [,alias ALL|BY expression …]
+      - alias : name of relation
+      - 
+  */
+  result = FILTER my-data BY name is null AND age > 20;
+  ```
 ## Built in Functions
 * COUNT : number of elements in a bag ([doc](https://pig.apache.org/docs/r0.16.0/func.html#count))
   - COUNT requires a preceding GROUP ALL statement and GROUP BY statement

@@ -30,8 +30,11 @@
   - print
   - -F 
 
-### 
+### sftp
+  - sftp [-P port] [user@]host
 
+### scp
+  - scp [-P port] [user@]src_host:file1 [user@]dest_host:file2
 
 ## Shell Script
 ### Multi-Line Comment
@@ -52,3 +55,6 @@
     export PATH=$HADOOP_HOME/sbin:$PATH
     ```
 
+## yum
+### yum list installed | grep httpd
+### systemctl status httpd
