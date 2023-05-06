@@ -118,7 +118,91 @@
  - NTP or  Chrony(크로니)를 사용하여 동기화 
 
 
-
 ### Vagrant with Docker 
 * https://www.44bits.io/ko/post/vagrant-tutorial#%EB%93%A4%EC%96%B4%EA%B0%80%EB%A9%B0
 
+## 플레이북 동적으로 구성하기
+* FACT(s) : 미리 정의된 인자 값들
+  - 제공되는 인자 값 확인 :  `ansible <인자 값을 확인하고자 하는 노드> -m setup`
+  - `gather_facts : no` 설정이 바로 facts 수집 여부 설정. default 는 yes 
+* FACT(s) 사용법
+  - When(조건절) 
+    - 예시 => `when : ansible_distribution == 'Ubuntu'`
+  - Include_tasks : 특정 tasks에 대한 설정이 있는 yml 파일을 읽어서 작업을 수행한다.
+  - If : when 대신 if 문을 사용하여, 조금 더 간략하게 코드 구성을 할 수 있다.
+
+* handler(핸들러) : 작업 전달자
+  - 멱등성에 따라 변경사항이 발생한 경우 핸들러가 동작 
+
+* var(변수)
+  - 변수의 우선순위가 있다. 
+    - 예시: group vars > host vars > play vars 
+
+* template(템플릿)
+  - 기본적인 문법
+    - {%...%} : 제어가 들어가는 라인
+    - {{...}} : 표현식(문)이 들어가는 구문
+    - {#...#} : 주석 표시
+
+* Role(롤)
+  - 구조
+    - handlers : 핸들러가 담기는 디렉터리
+    - defaults : 디폴트 인자가 들어가는 디렉터리
+    - vars : 인자가 정의되는 디렉터리
+    - files : 배포될 파일들이 위치하는 디렉터리
+    - templates : 배포에 사용될 템플릿들이 들어가는 디렉터리
+    - meta : 다른 롤과 의존성이 있는 경우에 해당 롤을 명시
+    - tasks : 지금까지 진행했던 기본 태스크를 넣는 공간
+  - https://galaxy.ansible.com/home 를 통해 만들어진 Role을 설치하여 사용할 수 있다. 
+
+* Vault(볼트)
+ - `ansible-vault encrypt`를 사용하면 AES256과 같은 알고리즘으로 암호화
+ - `ansible xxx.yml --ask-vault-pass` 로 암호화시 사용한 vault 비번을 입력받게 하여 암호화한 값을 사용할 수 있다. 
+ - `ansible-vault dencrypt` 를 사용하여 복호화를 할 수 있다.
+ - vault-passwd를 파일로 저장하여 관리 할때 
+  1. 암호화 키 제작 : ansible-vault create /home/vagrant/.ansible/vault_key
+  2. 복잡한 키로 만든 금고
+    - ansible-vault encrypt ./group_vars/nodes --vault-password-file ~/.ansible/vault_key
+    - ansible-vault encrypt nginx_install_w_template.yml --vault-password-file ~/.ansible/vault_key
+  3. 암호화 키를 이용해서 실행
+    - ansible nginx_install_w_template.yml --vault-password-file ~/.ansible/vault_key
+ - -vvv 옵션으로 노출되는 정보를 방지하는 방법
+  - no_log 옵션
+    - yml 파일에서 `no_log: yes` 옵션 추가 
+    - 아직 일부 정보는 표시되고 있는 것 참고하기.
+
+* 성능 튜닝하기
+- Pipelining(파이프라이닝) : 데이터 처리 단계의 출력이 다음 단계의 입력으로 이어지는 구조
+  - 앤서블의 파이프라이닝 : 한번의 명령으로 여러 단게의 작업을 수행하는 것
+  ```yml
+    vars:
+      ansible_ssh_pipeling: yes
+  ```
+- Fork(s) : 운영체제에서 System call(fork)을 통해 하나의 프로세스에서 자식 프로세스로 분기를 의미함.
+  - ansible의 forks : 기본값은 5로, 한번에 처리할 수 있는 양 => 세션 생성 갯수라고 봐도 되는건가??? 세션?? 
+  - ansible의 Serial : 총 노드 갯수 중에 한번에 몇 개를 실행할 겻인가에 대한 개념
+
+- Async
+  ```yml
+    async: 100
+    poll: 0  # 진행이 가능한지 체크하는 주기, 0=체크안함(fire and forgot, 정상적으로 진행되었는지 파악하지 않음..)
+  ```
+- Strategy free
+  - Poll 주기로 가지고 Tasks의 전체 상태를 체크하고 시작하는 것이 아니라, 작업이 끝나면 바로 다음 작업을 시작함
+  ```yml
+    strategy: free
+  ```
+
+- Blocks : Tasks를 가능한 최소한의 개수로 묶어서 요청하는 것
+  - `with_flattened` 와 같은 옵션을 사용하여 하나하나 패키시 설치 설정에서, 블록단위의 패키지 설치 설정이 가능
+
+- Cache
+  - fact_caching
+    - jsonfile : JSON formatted files
+    - memcached : Use memcached DB for cache
+    - memory : RAM backed, non persistent
+    - mongodb : Use MongoDB for caching
+    - pickle : Pickle formatted files
+    - redis : Use Redis DB for cache
+    - yaml : YAML formatted files
+  - fact_cache_timeout 기본값은 1day
